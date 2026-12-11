@@ -20,7 +20,8 @@ pub fn run(device_path: &str) -> Result<(), anyhow::Error> {
     println!("==== TROPIC01 Hello World Example ====");
     println!("======================================");
 
-    // Reboot to ensure chip is running Application Firmware (not in Startup Mode).
+    // Reboot to ensure chip is running Application Firmware (not in Startup
+    // Mode).
     print!("Sending reboot request...");
     tropic01.startup_req(tropic01::StartupReq::Reboot)?;
     println!("OK");

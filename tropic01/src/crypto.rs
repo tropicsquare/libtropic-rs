@@ -80,8 +80,9 @@ impl AsRef<[u8]> for CK<'_> {
 pub(super) fn hkdf(ck: CK<'_>, input: &[u8]) -> ([u8; 33], [u8; 32]) {
     fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {
         let mut mac = <HmacSha256 as Mac>::new_from_slice(key)
-        // Safety: Expect is safe here because `key` is either 32 or 33 bytes long and `new_from_slice` is not panicking on those.
-        .expect("key to be 32 bytes");
+            // Safety: Expect is safe here because `key` is either 32 or 33 bytes long and
+            // `new_from_slice` is not panicking on those.
+            .expect("key to be 32 bytes");
         mac.update(msg);
         let result = mac.finalize();
         result.into_bytes().into()

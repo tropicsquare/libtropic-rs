@@ -374,9 +374,9 @@ impl<SPI: SpiDevice, CS: OutputPin> Tropic01<SPI, CS, ActiveSession> {
             return Err(error);
         }
 
-        // A result must contain at least its size, one encrypted result byte, and
-        // its authentication tag. Reject a zero-length ciphertext before using
-        // slice operations that assume that result byte exists.
+        // A result must contain at least its size, one encrypted result byte,
+        // and its authentication tag. Reject a zero-length ciphertext before
+        // using slice operations that assume that result byte exists.
         if self.l3_buf.len() <= L3_RES_SIZE_SIZE + L3_TAG_SIZE {
             self.invalidate_session();
             self.l3_buf.zeroize();

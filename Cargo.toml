@@ -9,8 +9,6 @@ authors = ["Tropic Square <support@tropicsquare.com>"]
 edition = "2024"
 homepage = "https://tropicsquare.com"
 repository = "https://github.com/tropicsquare/libtropic-rs"
-license-file = "LICENSE"
-publish = false
 rust-version = "1.85.1"
 
 [profile.dev]
@@ -30,30 +28,29 @@ opt-level = 3
 
 [workspace.lints.rust]
 # denied lints
-rust-2018-compatibility = "deny"
-rust-2018-idioms = "deny"
-rust-2021-compatibility = "deny"
+rust_2018_compatibility = { level = "deny", priority = -1 }
+rust_2018_idioms = { level = "deny", priority = -1 }
+rust_2021_compatibility = { level = "deny", priority = -1 }
 trivial_casts = "deny"
 trivial_numeric_casts = "deny"
 unused_extern_crates = "deny"
 unused_import_braces = "deny"
 # Rust 2024 edition lints
-if-let-rescope = "allow"
-tail-expr-drop-order = "allow"
-impl-trait-overcaptures = "allow"
-static-mut-refs = "deny"
-boxed-slice-into-iter = "deny"
-dependency-on-unit-never-type-fallback = "deny"
-deprecated-safe-2024 = "deny"
-edition-2024-expr-fragment-specifier = "allow"
-keyword-idents-2024 = "deny"
-missing-unsafe-on-extern = "deny"
-never-type-fallback-flowing-into-unsafe = "deny"
-rust-2024-guarded-string-incompatible-syntax = "deny"
-rust-2024-incompatible-pat = "deny"
-rust-2024-prelude-collisions = "deny"
-unsafe-attr-outside-unsafe = "deny"
-unsafe-op-in-unsafe-fn = "deny"
+if_let_rescope = "allow"
+tail_expr_drop_order = "allow"
+impl_trait_overcaptures = "allow"
+static_mut_refs = "deny"
+boxed_slice_into_iter = "deny"
+deprecated_safe_2024 = "deny"
+edition_2024_expr_fragment_specifier = "allow"
+keyword_idents_2024 = "deny"
+missing_unsafe_on_extern = "deny"
+never_type_fallback_flowing_into_unsafe = "deny"
+rust_2024_guarded_string_incompatible_syntax = "deny"
+rust_2024_incompatible_pat = "deny"
+rust_2024_prelude_collisions = "deny"
+unsafe_attr_outside_unsafe = "deny"
+unsafe_op_in_unsafe_fn = "deny"
 # warning lints
 future_incompatible = { level = "warn", priority = -1 }
 nonstandard_style = { level = "warn", priority = -1 }
@@ -81,7 +78,6 @@ explicit_iter_loop = "warn"
 filter_map_next = "warn"
 flat_map_option = "warn"
 float_cmp_const = "warn"
-from_iter_instead_of_collect = "warn"
 if_let_mutex = "warn"
 implicit_clone = "warn"
 imprecise_flops = "warn"

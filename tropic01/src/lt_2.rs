@@ -455,8 +455,8 @@ impl<SPI: SpiDevice, CS: OutputPin> Tropic01<SPI, CS, NoSession> {
     pub fn get_log_req(
         &mut self,
     ) -> Result<&[u8], Error<<SPI as SpiErrorType>::Error, <CS as GpioErrorType>::Error>> {
-        // TODO impl chunked response (response can be upto 255 bytes, exceeding normal
-        // l2 response)
+        // TODO impl chunked response (response can be upto 255 bytes, exceeding
+        // normal l2 response)
         let data = [];
         let frame = L2RequestFrame::new(L2RequestId::GetLog as u8, &data);
         let res = l2_transfer(frame, &mut self.l2_buf, &mut self.spi, &mut self.cs)?;
@@ -707,9 +707,9 @@ fn l2_transfer_helper<'a, SPI: SpiDevice, CS: OutputPin>(
                 req.replace(L2RequestFrame::new(L2RequestId::ResendReq as u8, &[]));
             },
             ResponseStatus::CrcErr => {
-                // This may happen for commands immediately issued after a reboot of the
-                // chip, in which case the chip will appear ready but
-                // respond with CRC errors. If this happens, wait
+                // This may happen for commands immediately issued after a
+                // reboot of the chip, in which case the chip will appear ready
+                // but respond with CRC errors. If this happens, wait
                 // and retry by resending the original request.
                 l1_delay_ns(spi, cs, 25_000_000)?;
             },
@@ -742,9 +742,9 @@ pub(super) fn l2_send_encrypted_cmd<'a, SPI: SpiDevice, CS: OutputPin>(
     let mut iter = cmd_size.iter().chain(req.data().iter()).chain(tag).copied();
 
     // The core::slice::Chunks iterator iterator is only available for slices,
-    // therefore chunking is done manually here. Since we can't get slices of the
-    // encrypted L3 command packet, items of a chunk are copied to l2_buf directly
-    // and the CRC is calculated on the contents of l2_buf.
+    // therefore chunking is done manually here. Since we can't get slices of
+    // the encrypted L3 command packet, items of a chunk are copied to l2_buf
+    // directly and the CRC is calculated on the contents of l2_buf.
     for i in 0..chunk_num {
         let n_in_chunk = if i == (chunk_num - 1) {
             chunk_last_len
@@ -758,8 +758,8 @@ pub(super) fn l2_send_encrypted_cmd<'a, SPI: SpiDevice, CS: OutputPin>(
             l2_buf[n + 2] = iter.next().ok_or(Error::InvalidParameter)?;
         }
 
-        // Since L2RequestFrame is not used here, CRC needs to be calculated manually
-        // and written after the remaining data in l2_buf.
+        // Since L2RequestFrame is not used here, CRC needs to be calculated
+        // manually and written after the remaining data in l2_buf.
         let mut crc = Crc16::new();
         let eod = 2 + n_in_chunk;
         crc.update(&l2_buf[..eod]);
