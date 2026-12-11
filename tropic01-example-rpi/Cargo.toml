@@ -1,7 +1,7 @@
 [package]
 name = "tropic01-example-rpi"
 description = "Demo app for TROPIC01 secure chip on Raspberry Pi"
-version = "0.1.0"
+version.workspace = true
 authors.workspace = true
 edition.workspace = true
 homepage.workspace = true

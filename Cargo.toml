@@ -4,6 +4,7 @@ resolver = "3"
 members = ["tropic01", "tropic01-example-rpi", "tropic01-example-usb-devkit"]
 
 [workspace.package]
+version = "0.1.2"
 authors = ["Tropic Square <support@tropicsquare.com>"]
 edition = "2024"
 homepage = "https://tropicsquare.com"
