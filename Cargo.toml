@@ -9,6 +9,7 @@ authors = ["Tropic Square <support@tropicsquare.com>"]
 edition = "2024"
 homepage = "https://tropicsquare.com"
 repository = "https://github.com/tropicsquare/libtropic-rs"
+license = "BSD-3-Clause-Clear"
 rust-version = "1.85.1"
 
 [profile.dev]
