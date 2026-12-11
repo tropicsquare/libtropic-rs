@@ -4,9 +4,9 @@ resolver = "3"
 members = ["tropic01", "tropic01-example-rpi", "tropic01-example-usb-devkit"]
 
 [workspace.package]
-authors = ["Filancore GmbH <info@filancore.com>"]
+authors = ["Tropic Square <support@tropicsquare.com>"]
 edition = "2024"
-homepage = "https://www.filancore.com/"
+homepage = "https://tropicsquare.com"
 repository = "https://github.com/tropicsquare/libtropic-rs"
 license-file = "LICENSE"
 publish = false
